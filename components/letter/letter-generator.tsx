@@ -155,6 +155,49 @@ ${letterData.content || ''}
       setTimeout(() => setIsCopying(false), 2000);
     }
   };
+// Add this handler function in your LetterGenerator component:
+const handleLetterChange = (updatedLetter: any) => {
+  setLetterData(updatedLetter);
+};
+
+// Replace your existing preview section with this:
+{letterData ? (
+  <div id="letter-preview" className="glass-effect border border-yellow-400/20 rounded-xl overflow-hidden bg-white relative">
+    <div className="absolute inset-0 shimmer opacity-10"></div>
+    <div className="relative z-10">
+      <LetterPreview 
+        letter={letterData} 
+        onLetterChange={handleLetterChange}
+      />
+    </div>
+  </div>
+) : (
+  <Card className="glass-effect border border-yellow-400/20 flex items-center justify-center min-h-[500px] relative overflow-hidden">
+    <div className="absolute inset-0 shimmer opacity-10"></div>
+    <CardContent className="py-10 relative z-10">
+      <div className="text-center space-y-4">
+        <div className="relative">
+          <MailIcon className="h-16 w-16 mx-auto text-muted-foreground/50" />
+          <Sparkles className="absolute -top-1 -right-1 h-6 w-6 text-yellow-500 animate-pulse" />
+        </div>
+        <div>
+          <p className="text-muted-foreground font-medium">
+            {isGenerating 
+              ? "Creating your letter with AI magic..."
+              : "Your letter preview will appear here"}
+          </p>
+          {isGenerating && (
+            <div className="flex items-center justify-center gap-2 mt-2">
+              <div className="w-2 h-2 bg-yellow-500 rounded-full animate-bounce"></div>
+              <div className="w-2 h-2 bg-blue-500 rounded-full animate-bounce" style={{animationDelay: '0.1s'}}></div>
+              <div className="w-2 h-2 bg-purple-500 rounded-full animate-bounce" style={{animationDelay: '0.2s'}}></div>
+            </div>
+          )}
+        </div>
+      </div>
+    </CardContent>
+  </Card>
+)}
 
   const exportToPDF = async () => {
     if (!letterData) return;
